@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorarei</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="language-switcher">
+            <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+            <button class="lang-btn active" data-lang="pl" title="Polski">🇵🇱</button>
+        </div>
+
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Brain/Memory symbol -->
+                    <circle cx="100" cy="100" r="80" fill="none" stroke="white" stroke-width="4" opacity="0.3"/>
+                    <path d="M 60 100 Q 80 70, 100 100 T 140 100" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 60 110 Q 80 140, 100 110 T 140 110" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="70" cy="90" r="8" fill="white" opacity="0.8"/>
+                    <circle cx="100" cy="80" r="8" fill="white" opacity="0.8"/>
+                    <circle cx="130" cy="90" r="8" fill="white" opacity="0.8"/>
+                    <circle cx="70" cy="120" r="8" fill="white" opacity="0.6"/>
+                    <circle cx="130" cy="120" r="8" fill="white" opacity="0.6"/>
+                    <!-- Pen stroke -->
+                    <line x1="120" y1="130" x2="140" y2="150" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="143" cy="153" r="3" fill="white"/>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Memorarei</h1>
+            </div>
+        </header>
+
+        <div class="journal-form">
+            <div class="date-time-location-section">
+                <div class="input-group">
+                    <label for="entryDate" data-i18n="dateLabel">Date:</label>
+                    <input type="date" id="entryDate" />
+                </div>
+                <div class="input-group">
+                    <label for="entryTime" data-i18n="timeLabel">Time:</label>
+                    <input type="time" id="entryTime" />
+                </div>
+                <div class="input-group">
+                    <label for="entryLocation" data-i18n="locationLabel">Location:</label>
+                    <input type="text" id="entryLocation" data-i18n-placeholder="locationPlaceholder" placeholder="Where are you? (optional)" />
+                </div>
+            </div>
+
+            <div class="mood-section">
+                <label data-i18n="moodLabel">Overall mood today:</label>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="amazing"><span data-i18n="moodAmazing">😄 Amazing</span></button>
+                    <button class="mood-btn" data-mood="good"><span data-i18n="moodGood">🙂 Good</span></button>
+                    <button class="mood-btn" data-mood="okay"><span data-i18n="moodOkay">😐 Okay</span></button>
+                    <button class="mood-btn" data-mood="bad"><span data-i18n="moodBad">😔 Bad</span></button>
+                    <button class="mood-btn" data-mood="terrible"><span data-i18n="moodTerrible">😢 Terrible</span></button>
+                </div>
+            </div>
+
+            <div class="feelings-section">
+                <label data-i18n="feelingsLabel">Specific feelings (select all that apply):</label>
+                <div class="feelings-grid">
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="anxious">
+                        <span data-i18n="feelingAnxious">Anxious</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="stressed">
+                        <span data-i18n="feelingStressed">Stressed</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="happy">
+                        <span data-i18n="feelingHappy">Happy</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="sad">
+                        <span data-i18n="feelingSad">Sad</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="excited">
+                        <span data-i18n="feelingExcited">Excited</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="tired">
+                        <span data-i18n="feelingTired">Tired</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="angry">
+                        <span data-i18n="feelingAngry">Angry</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="grateful">
+                        <span data-i18n="feelingGrateful">Grateful</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="lonely">
+                        <span data-i18n="feelingLonely">Lonely</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="confident">
+                        <span data-i18n="feelingConfident">Confident</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="overwhelmed">
+                        <span data-i18n="feelingOverwhelmed">Overwhelmed</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="peaceful">
+                        <span data-i18n="feelingPeaceful">Peaceful</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="motivated">
+                        <span data-i18n="feelingMotivated">Motivated</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="frustrated">
+                        <span data-i18n="feelingFrustrated">Frustrated</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="hopeful">
+                        <span data-i18n="feelingHopeful">Hopeful</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="disappointed">
+                        <span data-i18n="feelingDisappointed">Disappointed</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="proud">
+                        <span data-i18n="feelingProud">Proud</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="nervous">
+                        <span data-i18n="feelingNervous">Nervous</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="relaxed">
+                        <span data-i18n="feelingRelaxed">Relaxed</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="confused">
+                        <span data-i18n="feelingConfused">Confused</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="inspired">
+                        <span data-i18n="feelingInspired">Inspired</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="bored">
+                        <span data-i18n="feelingBored">Bored</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="energetic">
+                        <span data-i18n="feelingEnergetic">Energetic</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="guilty">
+                        <span data-i18n="feelingGuilty">Guilty</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="loved">
+                        <span data-i18n="feelingLoved">Loved</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="jealous">
+                        <span data-i18n="feelingJealous">Jealous</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="content">
+                        <span data-i18n="feelingContent">Content</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="worried">
+                        <span data-i18n="feelingWorried">Worried</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="optimistic">
+                        <span data-i18n="feelingOptimistic">Optimistic</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="insecure">
+                        <span data-i18n="feelingInsecure">Insecure</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="creative">
+                        <span data-i18n="feelingCreative">Creative</span>
+                    </label>
+                    <label class="feeling-checkbox">
+                        <input type="checkbox" value="other">
+                        <span data-i18n="feelingOther">Other</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <label data-i18n="impactLabel">What had the biggest impact on you today?</label>
+                <div class="impact-grid">
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="work">
+                        <span data-i18n="impactWork">Work</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="family">
+                        <span data-i18n="impactFamily">Family</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="friends">
+                        <span data-i18n="impactFriends">Friends</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="health">
+                        <span data-i18n="impactHealth">Health</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="exercise">
+                        <span data-i18n="impactExercise">Exercise</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="nature">
+                        <span data-i18n="impactNature">Nature</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="learning">
+                        <span data-i18n="impactLearning">Learning</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="creativity">
+                        <span data-i18n="impactCreativity">Creativity</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="music">
+                        <span data-i18n="impactMusic">Music</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="food">
+                        <span data-i18n="impactFood">Food</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="sleep">
+                        <span data-i18n="impactSleep">Sleep</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="weather">
+                        <span data-i18n="impactWeather">Weather</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="achievement">
+                        <span data-i18n="impactAchievement">Achievement</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="conversation">
+                        <span data-i18n="impactConversation">Conversation</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="media">
+                        <span data-i18n="impactMedia">Media/News</span>
+                    </label>
+                    <label class="impact-checkbox">
+                        <input type="checkbox" value="other">
+                        <span data-i18n="impactOther">Other</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="entry-section">
+                <label for="entryText" data-i18n="entryLabel">Your thoughts and experiences:</label>
+                <textarea id="entryText" data-i18n-placeholder="entryPlaceholder" placeholder="Write about your day, thoughts, experiences..."></textarea>
+                <div class="char-counter">
+                    <span id="charCount">0</span> <span data-i18n="characters">characters</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="saveBtn" class="btn-primary" data-i18n="saveBtn">Save Entry</button>
+                <button id="clearBtn" class="btn-secondary" data-i18n="clearBtn">Clear</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2 data-i18n="statistics">Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" id="totalEntries">0</div>
+                    <div class="stat-label" data-i18n="totalEntries">Total Entries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label" data-i18n="currentStreak">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="longestStreak">0</div>
+                    <div class="stat-label" data-i18n="longestStreak">Longest Streak</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="entries-section">
+            <div class="entries-header">
+                <h2 data-i18n="pastEntries">Past Entries</h2>
+                <div class="export-section">
+                    <button id="exportBtn" class="btn-export" data-i18n="exportBtn">📥 Export to PDF</button>
+                </div>
+            </div>
+            <div id="entriesList"></div>
+        </div>
+
+        <!-- Export Modal -->
+        <div id="exportModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 data-i18n="exportTitle">Export to PDF</h2>
+                <div class="export-options">
+                    <label class="export-option">
+                        <input type="radio" name="exportRange" value="all" checked>
+                        <span data-i18n="exportAll">All entries</span>
+                    </label>
+                    <label class="export-option">
+                        <input type="radio" name="exportRange" value="week">
+                        <span data-i18n="exportWeek">Last 7 days</span>
+                    </label>
+                    <label class="export-option">
+                        <input type="radio" name="exportRange" value="month">
+                        <span data-i18n="exportMonth">Last 30 days</span>
+                    </label>
+                    <label class="export-option">
+                        <input type="radio" name="exportRange" value="year">
+                        <span data-i18n="exportYear">Last year</span>
+                    </label>
+                    <label class="export-option">
+                        <input type="radio" name="exportRange" value="custom">
+                        <span data-i18n="exportCustom">Custom date range</span>
+                    </label>
+                    <div id="customDateRange" class="custom-date-range" style="display: none;">
+                        <input type="date" id="exportStartDate" data-i18n-placeholder="startDate">
+                        <span>-</span>
+                        <input type="date" id="exportEndDate" data-i18n-placeholder="endDate">
+                    </div>
+                </div>
+                <button id="confirmExport" class="btn-primary" data-i18n="confirmExport">Generate PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
